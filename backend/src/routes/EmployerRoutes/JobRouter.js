@@ -12,6 +12,7 @@ router.put('/updateJob/:jobId', JobController.updateJob);
 router.delete('/deleteJob/:jobId', JobController.deleteJob);
 router.post('/addJob/:companyId', JobController.createJob);
 router.get('/getHiddenJobs/:candidate_id', JobController.getHiddenJobsForUser);
+router.get("/getDetails/:id",JobController.getDetail)
 router.get('/getJobDetail/:jobId', JobController.getJobDetails);
 router.get('/getTopJobs', JobController.getTopViewedJobs);
 router.get('/getJobByCompanyId/:companyId', JobController.getJobByCompanyId);

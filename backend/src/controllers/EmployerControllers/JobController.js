@@ -1,7 +1,7 @@
 const JobService = require("../../services/EmployerServices/Job.service");
 const { asyncHandler } = require("../../utils/errorHandler");
 const { sendSuccess,sendData, sendError } = require("../../utils/response");
-
+const supabase = require("../../supabase/config");
 /**
  * Controller Layer - HTTP request/response handling for Jobs
  * Responsibility: Handle HTTP requests, delegate to Service layer
@@ -44,6 +44,16 @@ class JobController {
         
         sendData(res, job);
     });
+
+    getDetail = asyncHandler(async (req,res) => {
+        const {id} = req.params
+        const { data, error } = await supabase
+            .from("jobs")
+            .select("*")
+            .eq("id", id)
+            .single();
+        res.status(200).json({data})
+    })
 
     /**
      * Create new job
